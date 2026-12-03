@@ -1,52 +1,30 @@
-# Ativação do checkout — Pequenas Partes
+# Pequenas Partes — pedidos via WhatsApp e painel administrativo
 
-O código do checkout e do webhook já está no repositório. **Ainda não recebe pagamentos** até concluir estes passos no projeto Supabase e na conta Mercado Pago.
+O checkout automático do Mercado Pago foi substituído por pedidos manuais: a cliente envia o pedido pelo WhatsApp, e a loja combina Pix ou link de cartão diretamente com ela.
 
-## 1. Cadastrar os 28 produtos
+## 1. Atualizar o banco
 
-1. Abra o projeto Supabase `pequenas-partes`.
-2. Entre em **SQL Editor**.
-3. Abra o arquivo `supabase/seed_catalog.sql` deste repositório, copie todo o conteúdo e execute.
-4. Confira em Table Editor se as três categorias usadas pelo catálogo estão ativas e se `products` tem 28 produtos ativos. Se já existirem categorias com nomes iguais, revise possíveis duplicatas antes de usar o painel administrativo.
+No Supabase → SQL Editor, execute o arquivo `supabase/manual_orders.sql`. Ele cria a função que valida os produtos e preços no banco, registra pedidos e itens, e configura políticas para leitura/atualização somente por usuários com perfil `admin`.
 
-O cadastro usa IDs UUID fixos para manter a correspondência entre o catálogo do site e os pedidos. Reexecutar o script atualiza esses mesmos registros. Estoque foi inicializado em zero porque a quantidade disponível ainda precisa ser definida; o checkout não faz baixa automática de estoque nesta versão.
+O script pressupõe:
+- As tabelas `orders`, `order_items` e `profiles` existentes no projeto;
+- A tabela `profiles` usa `id` igual ao ID do usuário Auth e `role='admin'` para a conta administrativa;
+- O catálogo foi cadastrado com `seed_catalog.sql`.
 
-## 2. Publicar as Edge Functions
+## 2. Conta administrativa
 
-Com o Supabase CLI instalado e o projeto vinculado:
+Acesse Authentication → Users no Supabase e confirme que a conta de acesso ao painel já existe. O painel usa login por e-mail e senha do Supabase Auth. A linha correspondente em `profiles` precisa ter `role = 'admin'`.
 
-```bash
-supabase link --project-ref wvxkbdiikqyssvrzybao
-supabase functions deploy create-checkout
-supabase functions deploy mercadopago-webhook
-```
+## 3. Acessar o painel
 
-O arquivo `supabase/config.toml` já define essas duas funções sem verificação JWT, pois o checkout é iniciado por visitantes e o webhook é chamado pelo Mercado Pago. A função valida os produtos e preços no banco e usa a chave privilegiada apenas no servidor.
+Depois de publicar o site, abra `/admin.html`. O painel lista pedidos, itens, total, contato e endereço; permite atualizar o status para aguardando pagamento, pago, em preparação, enviado ou cancelado.
 
-## 3. Configurar segredos no Supabase
+## 4. Fluxo do cliente
 
-No Supabase, abra **Project Settings → Edge Functions → Secrets** (ou use o comando CLI). Cadastre:
+A loja registra o pedido pelo RPC `create_manual_order`, que recalcula o total com os preços do banco. Depois abre o WhatsApp comercial com o resumo e o número do pedido. A loja envia a chave/QR Code Pix ou link de cartão manualmente.
 
-- `SUPABASE_SERVICE_ROLE_KEY`: chave secreta/service role do projeto. Nunca colocar no site ou enviar pelo chat.
-- `MERCADOPAGO_ACCESS_TOKEN`: Access Token privado da aplicação Mercado Pago.
-- `MERCADOPAGO_WEBHOOK_SECRET`: chave secreta de assinatura do webhook fornecida pelo Mercado Pago.
+O número configurado no site é 84 8865-1618 (link WhatsApp internacional: 558488651618). Confirme o número em um teste real antes de divulgar.
 
-A URL do projeto já é disponibilizada como `SUPABASE_URL` no ambiente das Edge Functions. Se não estiver, cadastre também `SUPABASE_URL=https://wvxkbdiikqyssvrzybao.supabase.co`.
+## 5. Atenção antes de abrir vendas
 
-## 4. Configurar webhook no Mercado Pago
-
-Na aplicação do Mercado Pago, configure notificações para o evento **Pagamentos** com esta URL:
-
-`https://wvxkbdiikqyssvrzybao.supabase.co/functions/v1/mercadopago-webhook`
-
-Copie a chave secreta de assinatura gerada pelo Mercado Pago para o secret `MERCADOPAGO_WEBHOOK_SECRET`. O webhook valida a assinatura e consulta o pagamento diretamente na API do Mercado Pago antes de atualizar `payments` e `orders`.
-
-## 5. Testar antes de divulgar
-
-- Use credenciais e usuários de teste do Mercado Pago.
-- Faça uma compra de teste e confira `orders`, `order_items` e `payments`.
-- Teste pagamento aprovado, pendente e recusado.
-- Confira os dados de entrega, frete/retirada, política de troca e contato comercial.
-- Defina o estoque real dos produtos. O site ainda não calcula frete nem baixa estoque.
-
-**Não divulgue o checkout como ativo antes desses testes.** O site só redirecionará ao Mercado Pago depois que a função estiver publicada e os segredos estiverem configurados.
+O estoque está inicializado em zero no catálogo e ainda não há baixa automática. Defina estoque real ou confirme que os itens são feitos sob encomenda. O painel não processa pagamentos nem confirma Pix automaticamente: a responsável atualiza o status após conferir o recebimento.
