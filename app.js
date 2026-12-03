@@ -8,7 +8,7 @@ async function loadProducts(){
 function renderProducts(){
  const shown=products.filter(p=>activeFilter==='Todos'||p.category===activeFilter);
  document.querySelector('#productCount').textContent=`${products.length} produtos`;
- grid.innerHTML=shown.map(p=>`<article class="product"><div class="product-image"><img loading="lazy" src="${p.image}" alt="${p.name}"><button class="add" aria-label="Adicionar ${p.name}" onclick="addToCart(${p.id})">+</button></div><h3>${p.name}</h3><p>${p.description}</p><div class="price">${money(p.price)}</div></article>`).join('');
+ grid.innerHTML=shown.map(p=>`<article class="product"><div class="product-image">${p.image?`<img loading="lazy" src="${p.image}" alt="${p.name}">`:`<div class="product-placeholder" role="img" aria-label="Foto de ${p.name} em breve">Foto em breve</div>`}<button class="add" aria-label="Adicionar ${p.name}" onclick="addToCart(${p.id})">+</button></div><h3>${p.name}</h3><p>${p.description}</p><div class="price">${money(p.price)}</div></article>`).join('');
  document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===activeFilter));
 }
 function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();openDrawer()}
@@ -16,7 +16,7 @@ function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete 
 function renderCart(){
  const entries=Object.entries(cart);const count=entries.reduce((s,[,q])=>s+q,0);document.querySelector('#cartCount').textContent=count;
  if(!entries.length){cartItems.innerHTML='<p class="empty">Sua sacola está vazia por enquanto.</p>'}
- else{cartItems.innerHTML=entries.map(([id,q])=>{const p=products.find(x=>x.id===Number(id));return `<div class="cart-row"><img src="${p.image}" alt=""><div><b>${p.name}</b><small>${money(p.price)} · ${money(p.price*q)}</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button><span>${q}</span><button onclick="changeQty(${id},1)">+</button></div></div>`}).join('')}
+ else{cartItems.innerHTML=entries.map(([id,q])=>{const p=products.find(x=>x.id===Number(id));return `<div class="cart-row">${p.image?`<img src="${p.image}" alt="">`:`<div class="cart-placeholder" aria-hidden="true"></div>`}<div><b>${p.name}</b><small>${money(p.price)} · ${money(p.price*q)}</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button><span>${q}</span><button onclick="changeQty(${id},1)">+</button></div></div>`}).join('')}
  const total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id===Number(id)).price*q,0);document.querySelector('#cartTotal').textContent=money(total);
 }
 function openDrawer(){document.querySelector('#drawer').classList.add('show');document.querySelector('#overlay').classList.add('show')}
