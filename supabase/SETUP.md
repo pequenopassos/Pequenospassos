@@ -7,7 +7,7 @@ O código do checkout e do webhook já está no repositório. **Ainda não receb
 1. Abra o projeto Supabase `pequenas-partes`.
 2. Entre em **SQL Editor**.
 3. Abra o arquivo `supabase/seed_catalog.sql` deste repositório, copie todo o conteúdo e execute.
-4. Confira em Table Editor se `categories` tem 3 categorias e `products` tem 28 produtos ativos.
+4. Confira em Table Editor se as três categorias usadas pelo catálogo estão ativas e se `products` tem 28 produtos ativos. Se já existirem categorias com nomes iguais, revise possíveis duplicatas antes de usar o painel administrativo.
 
 O cadastro usa IDs UUID fixos para manter a correspondência entre o catálogo do site e os pedidos. Reexecutar o script atualiza esses mesmos registros. Estoque foi inicializado em zero porque a quantidade disponível ainda precisa ser definida; o checkout não faz baixa automática de estoque nesta versão.
 
