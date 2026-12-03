@@ -56,7 +56,7 @@ document.querySelector('#checkoutForm').addEventListener('submit',async e=>{
   note.textContent='Pedido registrado! Abrindo o WhatsApp…';
   cart={};renderCart();form.reset();
   const url='https://wa.me/'+WHATSAPP_STORE+'?text='+encodeURIComponent(message);
-  window.open(url,'_blank','noopener');
+  window.location.assign(url);
   note.textContent='Pedido registrado. Se o WhatsApp não abrir, confira se o navegador bloqueou a nova aba.';
  }catch(error){note.textContent=error.message||'Não foi possível registrar. Tente novamente.'}
  finally{button.disabled=false;button.textContent='Enviar pedido pelo WhatsApp'}
