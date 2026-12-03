@@ -8,10 +8,9 @@ async function verifyAdmin(){
  const {data:{user},error:userError}=await db.auth.getUser();
  if(userError){showLogin('Erro ao verificar o login: '+userError.message);return}
  if(!user){showLogin();return}
- const {data:profile,error}=await db.from('profiles').select('role').eq('id',user.id).maybeSingle();
- if(error){showLogin('O login funcionou ('+user.email+'), mas a leitura do perfil falhou: '+error.message);return}
- if(!profile){showLogin('Login realizado com '+user.email+', mas não foi encontrado um perfil vinculado a esse usuário.');return}
- if(String(profile.role||'').toLowerCase()!=='admin'){showLogin('Perfil encontrado para '+user.email+', mas a função retornada foi: '+(profile.role||'(vazia)')+'.');return}
+ const {data:isAdmin,error}=await db.rpc('is_store_admin');
+ if(error){showLogin('Não foi possível validar a permissão: '+error.message);return}
+ if(isAdmin!==true){showLogin('A conta '+user.email+' entrou, mas o banco não reconheceu o perfil como administrador. Confira se o ID do perfil corresponde ao ID desta conta.');return}
  showDashboard();await loadOrders();
 }
 function showLogin(msg=''){$('#loginCard').hidden=false;$('#dashboard').hidden=true;$('#logoutBtn').hidden=true;$('#loginMessage').textContent=msg}
