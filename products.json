@@ -189,10 +189,10 @@
     "price": 25,
     "description": "Bandeja oval em cimento personalizada.",
     "category": "Bandejas",
-    "image": "assets/produto-24.jpg"
+    "image": null
   },
   {
-    "id": 24,
+    "id": 25,
     "name": "Kit Corporativo Premium",
     "price": 100,
     "description": "Kit aromático personalizado para presentear.",
@@ -200,7 +200,7 @@
     "image": "assets/produto-23.jpg"
   },
   {
-    "id": 25,
+    "id": 26,
     "name": "Vela Rústica",
     "price": 45,
     "description": "Vela aromática rústica.",
@@ -208,7 +208,7 @@
     "image": "assets/produto-23.jpg"
   },
   {
-    "id": 26,
+    "id": 27,
     "name": "Vela Minimalista",
     "price": 60,
     "description": "Vela aromática minimalista.",
@@ -216,7 +216,7 @@
     "image": "assets/produto-23.jpg"
   },
   {
-    "id": 27,
+    "id": 28,
     "name": "Vela Margarida no Tule",
     "price": 12,
     "description": "Vela Margarida em embalagem de tule.",
