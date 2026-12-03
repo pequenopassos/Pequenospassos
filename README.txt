@@ -1,20 +1,23 @@
-# Pequenas Partes — loja virtual
+PEQUENAS PARTES | VELAS AROMÁTICAS
 
-## Conteúdo
-- Loja responsiva em HTML, CSS e JavaScript.
-- Catálogo com 28 produtos e filtros por categoria.
-- Carrinho com quantidades e subtotal.
-- Formulário conectado à Edge Function de checkout (após publicação/configuração).
-- Código de checkout Mercado Pago e webhook em `supabase/functions/`.
-- SQL de cadastro do catálogo em `supabase/seed_catalog.sql`.
-- Guia de ativação em `supabase/SETUP.md`.
+Loja virtual com catálogo de 28 produtos, carrinho e pedidos enviados pelo WhatsApp.
 
-## Publicação
-O site está preparado para GitHub Pages. A vitrine e o carrinho funcionam no navegador.
+SITE
+https://pequenopassos.github.io/Pequenospassos/
 
-## Situação do pagamento
-**O checkout ainda não está ativo para vendas.** O código foi preparado, mas ainda é necessário executar o SQL de catálogo no Supabase, publicar as Edge Functions, cadastrar os Secrets privados e configurar o webhook do Mercado Pago. Siga o passo a passo em `supabase/SETUP.md` e faça compras de teste antes de divulgar.
+FLUXO DE PEDIDOS
+A cliente escolhe os produtos, informa seus dados, o pedido é registrado no Supabase e o site abre uma conversa com o WhatsApp comercial da loja com o resumo e total. A responsável combina o pagamento via Pix (chave/QR Code) ou envia link de cartão manualmente.
 
-O estoque foi inicializado em zero como valor provisório e precisa ser ajustado conforme a disponibilidade real. O checkout não calcula frete nem baixa estoque automaticamente.
+PAINEL ADMINISTRATIVO
+https://pequenopassos.github.io/Pequenospassos/admin.html
+Login com usuário do Supabase Auth que tenha perfil role='admin'. O painel lista pedidos, valores, itens e permite atualizar status.
 
-Nunca coloque `service_role`, Secret key ou token privado do Mercado Pago no frontend ou em mensagens. A chave `sb_publishable_...` é pública e pode permanecer no frontend.
+CONFIGURAÇÃO PENDENTE
+1. Executar supabase/manual_orders.sql no SQL Editor do Supabase.
+2. Confirmar que a conta administrativa existe em Authentication e possui linha correspondente em profiles com role='admin'.
+3. Testar um pedido completo e o acesso ao painel antes de divulgar a loja.
+
+IMPORTANTE
+O pagamento não é processado automaticamente. A loja confirma manualmente o recebimento do Pix ou do link de cartão e atualiza o status no painel. O estoque está inicializado em zero no catálogo e ainda precisa ser configurado conforme os produtos disponíveis ou feitos sob encomenda.
+
+WhatsApp comercial configurado: 84 8865-1618 (558488651618).
