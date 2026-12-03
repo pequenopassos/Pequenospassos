@@ -5,10 +5,13 @@ const labels={awaiting_payment:'Aguardando pagamento',paid:'Pago',preparing:'Em 
 let allOrders=[];
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function verifyAdmin(){
- const {data:{user}}=await db.auth.getUser();
+ const {data:{user},error:userError}=await db.auth.getUser();
+ if(userError){showLogin('Erro ao verificar o login: '+userError.message);return}
  if(!user){showLogin();return}
  const {data:profile,error}=await db.from('profiles').select('role').eq('id',user.id).maybeSingle();
- if(error||!profile||String(profile.role).toLowerCase()!=='admin'){await db.auth.signOut();showLogin('Este usuário não possui permissão de administrador.');return}
+ if(error){showLogin('O login funcionou ('+user.email+'), mas a leitura do perfil falhou: '+error.message);return}
+ if(!profile){showLogin('Login realizado com '+user.email+', mas não foi encontrado um perfil vinculado a esse usuário.');return}
+ if(String(profile.role||'').toLowerCase()!=='admin'){showLogin('Perfil encontrado para '+user.email+', mas a função retornada foi: '+(profile.role||'(vazia)')+'.');return}
  showDashboard();await loadOrders();
 }
 function showLogin(msg=''){$('#loginCard').hidden=false;$('#dashboard').hidden=true;$('#logoutBtn').hidden=true;$('#loginMessage').textContent=msg}
