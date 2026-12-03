@@ -1,0 +1,226 @@
+[
+  {
+    "id": 1,
+    "name": "Vela na latinha + saquinho de organza",
+    "price": 10,
+    "description": "Velinha artesanal em embalagem delicada.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-01.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Vela Margarida",
+    "price": 6,
+    "description": "Uma lembrança delicada com detalhe floral.",
+    "category": "Velas",
+    "image": "assets/produto-02.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Vela na latinha + saquinho",
+    "price": 7,
+    "description": "Vela em latinha com embalagem para presente.",
+    "category": "Velas",
+    "image": "assets/produto-03.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Vela na latinha",
+    "price": 6,
+    "description": "Uma opção delicada para presentear.",
+    "category": "Velas",
+    "image": "assets/produto-04.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Vela Baby com tag",
+    "price": 18,
+    "description": "Vela Baby com tag personalizada.",
+    "category": "Velas",
+    "image": "assets/produto-05.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Vela Baby",
+    "price": 16,
+    "description": "Uma vela pequena e especial.",
+    "category": "Velas",
+    "image": "assets/produto-06.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Vela Baby com mini buquê",
+    "price": 18,
+    "description": "Vela Baby acompanhada de mini buquê.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-07.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Vela Baby + caixinha personalizada",
+    "price": 28,
+    "description": "Mini kit aromático em caixinha personalizada.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-08.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Vela Baby + saquinho de organza",
+    "price": 20,
+    "description": "Vela Baby em saquinho de organza.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-09.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Vela Margarida",
+    "price": 6,
+    "description": "Vela com inspiração em margaridas.",
+    "category": "Velas",
+    "image": "assets/produto-10.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Vela na latinha + saquinho",
+    "price": 7,
+    "description": "Vela na latinha com acabamento para presente.",
+    "category": "Velas",
+    "image": "assets/produto-11.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Vela na latinha",
+    "price": 6,
+    "description": "Vela artesanal em latinha.",
+    "category": "Velas",
+    "image": "assets/produto-12.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Vela Baby com tag",
+    "price": 18,
+    "description": "Vela Baby com tag.",
+    "category": "Velas",
+    "image": "assets/produto-13.jpg"
+  },
+  {
+    "id": 14,
+    "name": "Vela Baby",
+    "price": 16,
+    "description": "Vela Baby artesanal.",
+    "category": "Velas",
+    "image": "assets/produto-14.jpg"
+  },
+  {
+    "id": 15,
+    "name": "Vela Baby + caixinha e mini buquê",
+    "price": 22,
+    "description": "Vela Baby com caixinha e mini buquê.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-15.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Kit Presença",
+    "price": 42,
+    "description": "Kit especial para presentear.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-16.jpg"
+  },
+  {
+    "id": 17,
+    "name": "Vela Baby + terço + lacinho",
+    "price": 22,
+    "description": "Vela Baby acompanhada de terço e lacinho.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-17.jpg"
+  },
+  {
+    "id": 18,
+    "name": "Vela Baby + terço + saquinho de organza",
+    "price": 24,
+    "description": "Vela Baby com terço e embalagem de organza.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-18.jpg"
+  },
+  {
+    "id": 19,
+    "name": "Vela Baby + lacinho + Divino Espírito Santo",
+    "price": 22,
+    "description": "Vela Baby com lacinho e detalhe do Divino Espírito Santo.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-19.jpg"
+  },
+  {
+    "id": 20,
+    "name": "Kit Essencial",
+    "price": 80,
+    "description": "Kit com design orgânico e minimalista.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-20.jpg"
+  },
+  {
+    "id": 21,
+    "name": "Kit Devoção",
+    "price": 70,
+    "description": "Kit com bandejas personalizadas.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-21.jpg"
+  },
+  {
+    "id": 22,
+    "name": "Kit Singular",
+    "price": 70,
+    "description": "Kit pensado para destacar a intenção de presentear.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-22.jpg"
+  },
+  {
+    "id": 23,
+    "name": "Bandeja Orgânica Personalizada",
+    "price": 30,
+    "description": "Bandeja orgânica personalizada.",
+    "category": "Bandejas",
+    "image": "assets/produto-23.jpg"
+  },
+  {
+    "id": 24,
+    "name": "Bandeja Oval Personalizada",
+    "price": 25,
+    "description": "Bandeja oval em cimento personalizada.",
+    "category": "Bandejas",
+    "image": "assets/produto-24.jpg"
+  },
+  {
+    "id": 24,
+    "name": "Kit Corporativo Premium",
+    "price": 100,
+    "description": "Kit aromático personalizado para presentear.",
+    "category": "Kits e presentes",
+    "image": "assets/produto-23.jpg"
+  },
+  {
+    "id": 25,
+    "name": "Vela Rústica",
+    "price": 45,
+    "description": "Vela aromática rústica.",
+    "category": "Velas",
+    "image": "assets/produto-23.jpg"
+  },
+  {
+    "id": 26,
+    "name": "Vela Minimalista",
+    "price": 60,
+    "description": "Vela aromática minimalista.",
+    "category": "Velas",
+    "image": "assets/produto-23.jpg"
+  },
+  {
+    "id": 27,
+    "name": "Vela Margarida no Tule",
+    "price": 12,
+    "description": "Vela Margarida em embalagem de tule.",
+    "category": "Velas",
+    "image": "assets/produto-23.jpg"
+  }
+]
