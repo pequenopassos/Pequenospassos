@@ -25,7 +25,7 @@ begin
 
   for v_item in
     select (item->>'id')::integer as product_number, (item->>'quantity')::integer as quantity
-    from jsonb_array_elements(p_items) item
+    from jsonb_array_elements(p_items) as x(item)
   loop
     if v_item.product_number < 1 or v_item.product_number > 28 or v_item.quantity < 1 or v_item.quantity > 99 then
       raise exception 'Produto ou quantidade inválida.';
@@ -43,7 +43,7 @@ begin
 
   for v_item in
     select (item->>'id')::integer as product_number, (item->>'quantity')::integer as quantity
-    from jsonb_array_elements(p_items) item
+    from jsonb_array_elements(p_items) as x(item)
   loop
     select * into v_product from public.products
     where id = ('20000000-0000-4000-8000-' || lpad(v_item.product_number::text,12,'0'))::uuid
