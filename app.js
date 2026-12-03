@@ -24,7 +24,23 @@ function closePanels(){document.querySelector('#drawer').classList.remove('show'
 document.querySelector('#openCart').onclick=openDrawer;document.querySelector('#closeCart').onclick=closePanels;document.querySelector('#overlay').onclick=closePanels;document.querySelector('#closeCheckout').onclick=closePanels;
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;renderProducts()}));
 document.querySelector('#checkoutBtn').onclick=()=>{if(!Object.keys(cart).length){alert('Adicione pelo menos um produto à sacola.');return}document.querySelector('#checkoutModal').classList.add('show');document.querySelector('#overlay').classList.add('show')};
-document.querySelector('#checkoutForm').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#formNote').textContent='Dados preenchidos. O envio real do pedido será habilitado após configurarmos a função segura de checkout e o Mercado Pago. Nenhum pedido ou pagamento foi enviado nesta versão.';});
+document.querySelector('#checkoutForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,button=form.querySelector('button[type="submit"]'),note=document.querySelector('#formNote');
+ const data=new FormData(form);
+ const customer={name:String(data.get('name')||'').trim(),phone:String(data.get('phone')||'').trim(),email:String(data.get('email')||'').trim(),address:String(data.get('address')||'').trim(),notes:String(data.get('notes')||'').trim()};
+ const items=Object.entries(cart).map(([id,quantity])=>({id:Number(id),quantity}));
+ if(!items.length){note.textContent='Sua sacola está vazia.';return}
+ if(!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY){note.textContent='Configuração do checkout indisponível. Fale com a loja pelo WhatsApp.';return}
+ button.disabled=true;button.textContent='Preparando pagamento…';note.textContent='Estamos validando os produtos e preparando seu pagamento com segurança.';
+ try{
+  const response=await fetch(window.SUPABASE_URL+'/functions/v1/create-checkout',{method:'POST',headers:{'Content-Type':'application/json','apikey':window.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+window.SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({customer,items})});
+  const result=await response.json();
+  if(!response.ok||!result.checkout_url)throw new Error(result.error||'Não foi possível iniciar o pagamento.');
+  note.textContent='Pedido criado! Redirecionando para o pagamento seguro…';
+  window.location.assign(result.checkout_url);
+ }catch(error){note.textContent=error.message||'Não foi possível concluir. Tente novamente.';button.disabled=false;button.textContent='Revisar pedido';}
+});
 document.querySelector('#year').textContent=new Date().getFullYear();
 // Trocar pelo WhatsApp comercial da marca quando a proprietária informar o número.
 document.querySelector('#whatsLink').href='https://wa.me/?text='+encodeURIComponent('Olá! Tenho uma dúvida sobre os produtos da Pequenas Partes.');
