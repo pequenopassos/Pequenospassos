@@ -1,5 +1,7 @@
 const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const WHATSAPP_STORE='558488651618';
+const {createClient}=window.supabase;
+const db=createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
 let products=[],cart={},activeFilter='Todos';
 const grid=document.querySelector('#productGrid'),cartItems=document.querySelector('#cartItems');
 async function loadProducts(){try{const r=await fetch('products.json');products=await r.json()}catch(e){products=[]}renderProducts()}
@@ -31,9 +33,8 @@ document.querySelector('#checkoutForm').addEventListener('submit',async e=>{
  if(!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY){note.textContent='Não foi possível conectar ao sistema de pedidos. Tente novamente mais tarde.';return}
  button.disabled=true;button.textContent='Registrando pedido…';note.textContent='Estamos registrando seu pedido com segurança.';
  try{
-  const response=await fetch(window.SUPABASE_URL+'/rest/v1/rpc/create_manual_order',{method:'POST',headers:{'Content-Type':'application/json','apikey':window.SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+window.SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({p_customer_name:customer.name,p_customer_phone:customer.phone,p_customer_email:customer.email||null,p_delivery_address:customer.address||null,p_notes:customer.notes||null,p_items:items})});
-  const result=await response.json();
-  if(!response.ok)throw new Error(result.message||result.error||'Não foi possível registrar seu pedido.');
+  const {data:result,error}=await db.rpc('create_manual_order',{p_customer_name:customer.name,p_customer_phone:customer.phone,p_customer_email:customer.email||null,p_delivery_address:customer.address||null,p_notes:customer.notes||null,p_items:items});
+  if(error)throw new Error(error.message||'Não foi possível registrar seu pedido.');
   const order=Array.isArray(result)?result[0]:result;
   if(!order||!order.order_id)throw new Error('O pedido não retornou um número. Tente novamente.');
   const orderLines=items.map(({id,quantity})=>{const p=products.find(x=>x.id===id);return `• ${p.name} — ${quantity} un. — ${money(p.price*quantity)}`}).join('\n');
